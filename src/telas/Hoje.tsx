@@ -242,7 +242,7 @@ function Areas({ d }: { d: Hoje }) {
   return (
     <Entra i={5} como="section" className="escuro" rotulo="Áreas e equipe">
       <img src="/imagens/capa-treino.jpg" alt="" aria-hidden="true" style={{ position: "absolute", right: "-6%", bottom: "-30%", width: "62%", opacity: 0.16, filter: "grayscale(1) blur(1px)", pointerEvents: "none" }} />
-      <div className="linha entre" style={{ position: "relative", marginBottom: 16 }}><h2 className="h">Áreas e equipe agora</h2><Link para="/aulas" rotulo="Ver aulas" estilo={{ color: "var(--card)", width: 32, height: 32, display: "inline-flex", alignItems: "center", justifyContent: "center" }}><TresPontos /></Link></div>
+      <div className="linha entre" style={{ position: "relative", marginBottom: 16 }}><h2 className="h">Áreas e equipe agora</h2><Link para="/aulas" rotulo="Ver aulas" className="alvo" estilo={{ color: "var(--card)", width: 32, height: 32, display: "inline-flex", alignItems: "center", justifyContent: "center" }}><TresPontos /></Link></div>
       <div className="areas">
         {d.areas.map((a, i) => (
           <div key={a.nome} className="area">
