@@ -85,7 +85,7 @@ export function CabCard({ titulo, direita, rotulo }: { titulo: ReactNode; direit
 }
 
 export function LinkMais({ para, children = "Ver tudo" }: { para: string; children?: ReactNode }) {
-  return <Link para={para} className="linha" estilo={{ gap: 2, fontSize: 12.5, fontWeight: 600, textDecoration: "none", minHeight: 32 }}>{children}<Icone nome="seta" tam={14} /></Link>;
+  return <Link para={para} className="linha alvo" estilo={{ gap: 2, fontSize: 12.5, fontWeight: 600, textDecoration: "none", minHeight: 32 }}>{children}<Icone nome="seta" tam={14} /></Link>;
 }
 
 /** Trilho segmentado tátil: a pílula branca desliza até a opção escolhida. */
@@ -158,7 +158,7 @@ export function Rola({ valor, className = "", estilo }: { valor: string | number
           if (!/\d/.test(ch)) return <span key={`${i}${ch}`} className="fixo">{ch}</span>;
           const d = /\d/.test(alvo) ? Number(alvo) : 0;
           return (
-            <span key={`${chars.length}-${i}`} style={{ display: "inline-block", overflow: "hidden", height: "1em" }}>
+            <span key={`${chars.length}-${i}`} className="roda">
               <span className="fita" style={{ transform: `translateY(${-d}em)`, transitionDelay: `${(chars.length - i) * 40}ms` }}>
                 {Array.from({ length: 10 }, (_, n) => <span key={n}>{n}</span>)}
               </span>

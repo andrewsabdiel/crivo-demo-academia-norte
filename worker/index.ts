@@ -45,6 +45,17 @@ async function limparVelhas(db: D1Database, agoraReal: number) {
   }
 }
 
+// crypto.randomUUID só existe em contexto seguro (HTTPS ou localhost); pelo IP da rede local, no celular, ele falta.
+// getRandomValues existe em qualquer contexto, então monta o UUID v4 com ele quando preciso.
+function novoId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const h = Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+}
+
 let esquemaPronto: Promise<unknown> | null = null;
 
 app.use("*", async (c, next) => {
@@ -56,7 +67,7 @@ app.use("*", async (c, next) => {
   let caixa = sb ? await db.prepare("SELECT criada, relogio, vista FROM caixas WHERE id = ?").bind(sb).first<{ criada: number; relogio: number; vista: number }>() : null;
   if (!sb || !caixa || real - caixa.criada > VIDA_MS) {
     if (sb && caixa) await apagarCaixa(db, sb);
-    sb = crypto.randomUUID();
+    sb = novoId();
     const relogio = await semear(db, sb, real);
     caixa = { criada: real, relogio, vista: real };
     setCookie(c, "sb", sb, { path: "/", httpOnly: true, sameSite: "Lax", maxAge: VIDA_MS / 1000, secure: new URL(c.req.url).protocol === "https:" });

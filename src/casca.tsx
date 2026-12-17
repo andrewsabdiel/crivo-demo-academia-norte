@@ -176,7 +176,7 @@ export function CascaApp({ ativo, children }: { ativo: string; children: ReactNo
     <div className="moldura">
       <div className="painel app">
         <header className="app-topo topo">
-          <Link para="/app" className="marca" rotulo="Academia Norte, início do app" estilo={{ padding: 0, flex: "1 1 160px" }}><span className="marca-ponto" aria-hidden="true" /><span>Academia Norte</span></Link>
+          <Link para="/app" className="marca" rotulo="Academia Norte, início do app" estilo={{ padding: 0, flex: "1 1 160px", minHeight: 44 }}><span className="marca-ponto" aria-hidden="true" /><span>Academia Norte</span></Link>
           <nav className="app-nav" aria-label="Área do aluno">
             {MENU_APP.map((m) => (
               <Link key={m.chave} para={m.para} atual={m.chave === ativo} rotulo={m.nome}>

@@ -68,13 +68,13 @@ img { display: block; max-width: 100%; }
 .painel::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: linear-gradient(160deg, rgba(246, 245, 241, 0.62), rgba(232, 230, 224, 0.5));
-  backdrop-filter: blur(34px) saturate(1.25); -webkit-backdrop-filter: blur(34px) saturate(1.25);
+  -webkit-backdrop-filter: blur(34px) saturate(1.25); backdrop-filter: blur(34px) saturate(1.25);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 30px 80px rgba(30, 29, 26, 0.22);
   animation: condensa 1.25s var(--sai) both;
 }
 @keyframes condensa {
-  from { opacity: 0; backdrop-filter: blur(0px) saturate(1); -webkit-backdrop-filter: blur(0px) saturate(1); transform: scale(1.015); }
-  to { opacity: 1; backdrop-filter: blur(34px) saturate(1.25); -webkit-backdrop-filter: blur(34px) saturate(1.25); transform: none; }
+  from { opacity: 0; -webkit-backdrop-filter: blur(0px) saturate(1); backdrop-filter: blur(0px) saturate(1); transform: scale(1.015); }
+  to { opacity: 1; -webkit-backdrop-filter: blur(34px) saturate(1.25); backdrop-filter: blur(34px) saturate(1.25); transform: none; }
 }
 .principal { flex: 1; min-width: 0; padding: 6px 6px 4px 4px; view-transition-name: conteudo; }
 
@@ -82,7 +82,7 @@ img { display: block; max-width: 100%; }
 .menu {
   flex: none; width: 222px; border-radius: 34px; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
   background: var(--vidro); box-shadow: var(--vidro-borda), var(--vidro-sombra);
-  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
   position: sticky; top: 52px; align-self: flex-start; min-height: calc(100vh - 104px);
   animation: sobe 0.8s var(--sai) 0.25s both;
 }
@@ -126,7 +126,7 @@ img { display: block; max-width: 100%; }
 .titulo .palavra { display: inline-block; animation: palavra 0.75s var(--sai) both; animation-delay: calc(var(--p, 0) * 70ms + 80ms); }
 @keyframes palavra { from { opacity: 0; filter: blur(12px); transform: translateY(0.18em); } to { opacity: 1; filter: none; transform: none; } }
 .sub { margin-top: 10px; font-size: 14px; color: var(--sec); animation: palavra 0.7s var(--sai) 0.28s both; }
-.rotulo { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sec); }
+.rotulo { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sec); }
 .escuro .rotulo { color: var(--sobre-escuro-2); }
 h2.h { font-size: 15px; font-weight: 600; }
 .cab-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; min-height: 32px; }
@@ -135,7 +135,7 @@ h2.h { font-size: 15px; font-weight: 600; }
 .vidro, .escuro, .card-fx { border-radius: var(--raio); padding: 20px; min-width: 0; }
 .vidro {
   background: var(--vidro); box-shadow: var(--vidro-borda), var(--vidro-sombra);
-  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
 }
 .vidro.solido { background: rgba(255, 255, 255, 0.82); }
 .escuro { position: relative; overflow: hidden; background: var(--texto); color: var(--card); box-shadow: var(--sombra-escuro); }
@@ -160,12 +160,15 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 
 /* ------------------------------------------------------------------ controles */
 .circulo {
-  width: 46px; height: 46px; flex: none; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center;
+  position: relative; width: 46px; height: 46px; flex: none; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center;
   text-decoration: none; background: var(--relevo); box-shadow: var(--relevo-sombra); color: var(--texto);
   transition: transform 0.18s var(--mola), box-shadow 0.18s;
 }
 .circulo.escuro-c { background: var(--texto); color: var(--card); box-shadow: 0 6px 14px rgba(30, 29, 26, 0.22); }
 .circulo:active { transform: scale(0.92); }
+/* Área de toque de 44px no mínimo (HIG) sem mudar o desenho: o ::after só cresce quando o controle é menor que 44px. */
+.alvo { position: relative; }
+.circulo::after, .alvo::after, .exercicio-remover::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)); border-radius: inherit; }
 .circulo .bolinha { position: absolute; transform: translate(11px, -11px); width: 9px; height: 9px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 2px var(--texto); }
 
 .botao {
@@ -196,10 +199,33 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 .segmentado button[aria-selected="true"] { color: var(--texto); }
 .segmentado .marcador { position: absolute; inset: 0; border-radius: 999px; background: var(--relevo); box-shadow: var(--relevo-sombra); z-index: 0; }
 .segmentado button span { position: relative; z-index: 1; }
+@media (pointer: coarse) { .segmentado button { min-height: 44px; } }
+/* Quando o trilho não cabe (celular), as pontas esmaecem do lado em que ainda há opções.
+   A rolagem do próprio trilho move o esmaecimento; sem trilho rolável a animação fica inativa e nada esmaece. */
+@property --seg-esq { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --seg-dir { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.segmentado {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--seg-esq), #000 calc(100% - var(--seg-dir)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--seg-esq), #000 calc(100% - var(--seg-dir)), transparent 100%);
+}
+@supports (animation-timeline: scroll()) {
+  .segmentado { animation: seg-borda linear both; animation-timeline: scroll(self inline); }
+}
+@supports not (animation-timeline: scroll()) {
+  @media (max-width: 760px) { .segmentado { --seg-dir: 28px; } }
+}
+@keyframes seg-borda {
+  0% { --seg-esq: 0px; --seg-dir: 28px; }
+  8%, 92% { --seg-esq: 28px; --seg-dir: 28px; }
+  100% { --seg-esq: 28px; --seg-dir: 0px; }
+}
 
 .grupo-pilula { display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); box-shadow: var(--vidro-borda), 0 2px 8px rgba(30, 29, 26, 0.05); }
 .busca { display: flex; align-items: center; gap: 10px; padding: 5px 16px 5px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); box-shadow: var(--vidro-borda), 0 2px 8px rgba(30, 29, 26, 0.05); min-width: 200px; flex: 0 1 280px; }
 .busca input { border: 0; background: transparent; font-size: 13.5px; flex: 1; min-width: 0; outline: none; }
+/* O campo ocupa a altura inteira da pílula (o padding de 5px é devolvido pela margem), para o toque não depender dos 24px do texto. */
+.busca input, .busca select { align-self: stretch; margin: -5px 0; }
+.busca select { font-size: 13.5px; }
 .busca:focus-within { box-shadow: var(--vidro-borda), 0 0 0 2px var(--texto); }
 .icone-escuro { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--texto); color: var(--card); display: inline-flex; align-items: center; justify-content: center; }
 
@@ -220,7 +246,7 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 /* tabela sobre o vidro */
 .tabela { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .tabela th, .tabela td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
-.tabela thead th { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sec); }
+.tabela thead th { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sec); }
 .tabela tbody tr { transition: background 0.15s; }
 .tabela tbody tr:hover { background: rgba(255, 255, 255, 0.4); }
 .tabela tbody tr:last-child td { border-bottom: 0; }
@@ -237,12 +263,12 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 .anel circle.valor { transition: stroke-dasharray 1.2s var(--sai); }
 
 /* ------------------------------------------------------------------ folha (detalhe que sobe) */
-.veu { position: fixed; inset: 0; z-index: 40; background: rgba(30, 29, 26, 0.24); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.veu { position: fixed; inset: 0; z-index: 40; background: rgba(30, 29, 26, 0.24); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 .folha {
   position: fixed; z-index: 41; left: 50%; bottom: 0; width: min(960px, calc(100vw - 40px)); max-height: calc(100vh - 48px); overflow: auto;
   translate: -50% 0; border-radius: 34px 34px 0 0; padding: 14px 26px 28px; overscroll-behavior: contain;
   background: linear-gradient(170deg, rgba(250, 249, 246, 0.9), rgba(240, 238, 233, 0.84));
-  backdrop-filter: blur(30px) saturate(1.3); -webkit-backdrop-filter: blur(30px) saturate(1.3);
+  -webkit-backdrop-filter: blur(30px) saturate(1.3); backdrop-filter: blur(30px) saturate(1.3);
   box-shadow: inset 0 1px 0 #fff, 0 -20px 60px rgba(30, 29, 26, 0.25);
 }
 .folha-alca { width: 44px; height: 5px; border-radius: 3px; background: rgba(30, 29, 26, 0.2); margin: 0 auto 12px; cursor: grab; touch-action: none; }
@@ -266,14 +292,17 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 .card-fx > canvas { position: absolute; left: -40px; top: -40px; width: calc(100% + 80px); height: calc(100% + 80px); pointer-events: none; z-index: 0; }
 .card-fx > .fx-conteudo { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; transition: opacity 0.4s ease; }
 .card-fx.sem-gl { box-shadow: var(--vidro-borda), var(--vidro-sombra); }
-.card-fx.fx-vidro, .card-fx.fx-pulso { backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); }
+.card-fx.fx-vidro, .card-fx.fx-pulso { -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
 
 /* números em pontos */
 .pontos circle { transition: opacity 0.35s ease, transform 0.45s var(--mola); transform-box: fill-box; transform-origin: center; }
 .pontos circle.apagado { opacity: 0; transform: scale(0.2); }
 
 /* contador que rola */
-.rola { display: inline-flex; overflow: hidden; line-height: 1; height: 1em; vertical-align: bottom; }
+/* o número que rola fica na mesma linha de base do texto ao lado: nada aqui cria área de rolagem (overflow: clip),
+   então a linha de base vem dos próprios dígitos */
+.rola { display: inline-flex; line-height: 1; vertical-align: baseline; }
+.rola .roda { display: inline-block; height: 1em; overflow: hidden; overflow: clip; }
 .rola .fita { display: flex; flex-direction: column; transition: transform 1s var(--mola); }
 .rola .fita span, .rola .fixo { height: 1em; display: block; text-align: center; }
 
@@ -288,10 +317,10 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 /* barra inferior (celular) */
 .abas {
   display: none; position: fixed; z-index: 30; left: 10px; right: 10px; bottom: 10px; padding: 6px; border-radius: 30px; gap: 2px;
-  background: rgba(250, 249, 246, 0.72); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  background: rgba(250, 249, 246, 0.72); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
   box-shadow: inset 0 1px 0 #fff, 0 10px 30px rgba(30, 29, 26, 0.18);
 }
-.abas a, .abas button { flex: 1; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; border-radius: 22px; font-size: 11px; font-weight: 600; text-decoration: none; color: var(--sec); position: relative; }
+.abas a, .abas button { flex: 1; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; border-radius: 22px; font-size: 12px; font-weight: 600; text-decoration: none; color: var(--sec); position: relative; }
 .abas [aria-current="page"] { color: var(--texto); }
 .abas [aria-current="page"]::after { content: ""; position: absolute; bottom: 5px; width: 18px; height: 3px; border-radius: 2px; background: var(--acento); }
 
@@ -312,7 +341,7 @@ a.lista-linha:hover b { text-decoration: underline; text-underline-offset: 3px; 
 .hoje-l1 { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) minmax(0, 1fr); }
 .hoje-l2 { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
 .agenda-pilula {
-  position: absolute; z-index: 1; width: 64%; top: 50%; translate: 0 -50%; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 16px;
+  position: absolute; z-index: 1; width: 64%; top: 50%; translate: 0 -50%; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 16px;
   border-radius: 999px; text-decoration: none; box-shadow: 0 6px 16px rgba(30, 29, 26, 0.16);
   animation: desliza 0.8s var(--mola) both; transition: transform 0.2s var(--mola);
 }
@@ -423,6 +452,8 @@ path.desenha { stroke-dasharray: 600; stroke-dashoffset: 600; animation: traca 1
 .aval-dia b { font-size: 16px; font-weight: 500; }
 .aval-dia.hoje { background: var(--texto); color: var(--card); }
 .aval-dia.hoje small { color: var(--sobre-escuro-2); }
+/* hoje o quadrado mostra a hora (19h30), mais larga que o dia: a letra diminui para caber com folga */
+.aval-dia.hoje b { font-size: 13.5px; letter-spacing: -0.01em; }
 .aneis-escuro .anel { color: var(--card); }
 .seletor-escuro { width: auto; min-height: 38px; padding: 6px 12px; background: rgba(254, 253, 249, 0.1); color: var(--card); border-radius: 999px; }
 .seletor-escuro option { color: var(--texto); }
@@ -436,8 +467,8 @@ path.desenha { stroke-dasharray: 600; stroke-dashoffset: 600; animation: traca 1
 .exercicio-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--sai); }
 .exercicio:hover .exercicio-foto img { transform: scale(1.04); }
 .sem-foto { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(30, 29, 26, 0.45); }
-.exercicio-ordem { position: absolute; left: 10px; top: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.exercicio-remover { position: absolute; right: 10px; top: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(30, 29, 26, 0.6); color: #fff; opacity: 0; transition: opacity 0.2s; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.exercicio-ordem { position: absolute; left: 10px; top: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.75); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.exercicio-remover { position: absolute; right: 10px; top: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(30, 29, 26, 0.6); color: #fff; opacity: 0; transition: opacity 0.2s; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .exercicio-remover svg { transform: rotate(45deg); }
 .exercicio:hover .exercicio-remover, .exercicio-remover:focus-visible { opacity: 1; }
 @media (hover: none) { .exercicio-remover { opacity: 1; } }
@@ -474,7 +505,7 @@ path.desenha { stroke-dasharray: 600; stroke-dashoffset: 600; animation: traca 1
 .app-treino-card img { width: 44%; min-height: 200px; object-fit: cover; border-radius: 20px; }
 .app-treino-texto { display: flex; flex-direction: column; gap: 6px; justify-content: center; padding: 8px 6px; }
 .semana-pontos { display: flex; gap: 8px; flex-wrap: wrap; }
-.sp { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: var(--sec); animation: surge 0.5s var(--sai) both; }
+.sp { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--sec); animation: surge 0.5s var(--sai) both; }
 .sp i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(30, 29, 26, 0.08); color: var(--card); }
 .sp.veio i { background: var(--texto); }
 .sp.hoje i { box-shadow: 0 0 0 2px var(--acento); }
@@ -503,7 +534,7 @@ path.desenha { stroke-dasharray: 600; stroke-dashoffset: 600; animation: traca 1
 .app-ex-g { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
 .app-ex-hero { position: relative; border-radius: var(--raio); overflow: hidden; min-height: 520px; background: #b9b2a5; box-shadow: var(--vidro-sombra); }
 .app-ex-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.app-ex-vidro { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 18px 20px; border-radius: 24px; background: rgba(246, 245, 241, 0.62); backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3); box-shadow: var(--vidro-borda), 0 10px 30px rgba(30, 29, 26, 0.18); }
+.app-ex-vidro { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 18px 20px; border-radius: 24px; background: rgba(246, 245, 241, 0.62); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); box-shadow: var(--vidro-borda), 0 10px 30px rgba(30, 29, 26, 0.18); }
 .titulo-ex { font-size: 40px !important; }
 .dicas { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.45; }
 @media (max-width: 1100px) { .app-inicio { grid-template-columns: repeat(2, minmax(0, 1fr)); } .app-inicio .app-checkin { grid-row: auto; } .app-ex-g { grid-template-columns: minmax(0, 1fr); } }
@@ -516,6 +547,11 @@ path.desenha { stroke-dasharray: 600; stroke-dashoffset: 600; animation: traca 1
   .app-aula-acao .botao { width: 100%; justify-content: center; }
   .app-ex-hero { min-height: 440px; }
   .titulo-ex { font-size: 32px !important; }
+}
+/* celular estreito: foto do exercício menor para o nome longo caber ("Desenvolvimento" não quebra) */
+@media (max-width: 360px) {
+  .app-ex-foto { width: 84px; height: 72px; }
+  .app-ex-link { gap: 12px; }
 }
 
 /* ------------------------------------------------------------------ larguras */
@@ -550,6 +586,8 @@ path.desenha { stroke-dasharray: 600; stroke-dashoffset: 600; animation: traca 1
   .folha { width: 100vw; border-radius: 28px 28px 0 0; padding: 12px 14px 28px; max-height: calc(100vh - 20px); }
   .app-topo .app-nav { display: none; }
   .tabela th, .tabela td { padding: 10px 8px; }
+  /* Abaixo de 16px o Safari do iPhone amplia a página ao focar o campo. */
+  .busca input, .busca select, .campo input, .campo select, .campo textarea, .entrada, .balao textarea { font-size: 16px; }
 }
 @media (min-width: 761px) { .so-cel { display: none !important; } }
 

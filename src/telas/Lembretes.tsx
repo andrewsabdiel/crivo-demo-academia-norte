@@ -113,7 +113,7 @@ function Mensagem({ item, aoProximo }: { item: Item; aoProximo: () => void }) {
       {explicou && (
         <p className="aviso-demo" role="status">Nesta demonstração nenhuma mensagem sai do sistema. No sistema de verdade, o WhatsApp abre com o texto pronto para {primeiroNome(item.nome)}.</p>
       )}
-      <p style={{ fontSize: 11.5, marginTop: 14 }} className="fraco">Telefone fictício: {item.telefone ?? "sem telefone"} · <Link para={`/alunos/${item.aluno_id}`} estilo={{ color: "inherit" }}>ver ficha</Link></p>
+      <p style={{ fontSize: 11.5, marginTop: 14 }} className="fraco">Telefone fictício: {item.telefone ?? "sem telefone"} · <Link para={`/alunos/${item.aluno_id}`} className="alvo" estilo={{ color: "inherit" }}>ver ficha</Link></p>
     </Entra>
   );
 }

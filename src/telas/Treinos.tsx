@@ -27,7 +27,7 @@ export function TelaTreinos({ aluno }: { aluno: number }) {
         direita={dados && (
           <label className="busca" style={{ flex: "0 1 300px", paddingRight: 8 }}>
             <Avatar nome={dados.aluno.nome} tam={34} />
-            <select aria-label="Escolher aluno" value={aluno} onChange={(e) => ir(`/treinos/${e.target.value}`)} style={{ border: 0, background: "transparent", flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 600, outline: "none" }}>
+            <select aria-label="Escolher aluno" value={aluno} onChange={(e) => ir(`/treinos/${e.target.value}`)} style={{ border: 0, background: "transparent", flex: 1, minWidth: 0, fontWeight: 600, outline: "none" }}>
               {dados.alunos.map((x) => <option key={x.id} value={x.id}>{x.nome}</option>)}
             </select>
           </label>
@@ -39,7 +39,7 @@ export function TelaTreinos({ aluno }: { aluno: number }) {
             <Entra i={0} className="vidro restricao-aviso" rotulo="Restrição do aluno">
               <span className="icone-escuro" style={{ background: "var(--critico)" }}><Icone nome="atencao" tam={18} /></span>
               <div style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>{a!.restricao}</b><br /><small className="sec">As cargas marcadas como ajustadas já levam isso em conta.</small></div>
-              <Link para={`/alunos/${a!.id}`} estilo={{ fontSize: 12.5, fontWeight: 600 }}>Ver ficha</Link>
+              <Link para={`/alunos/${a!.id}`} className="alvo" estilo={{ fontSize: 12.5, fontWeight: 600 }}>Ver ficha</Link>
             </Entra>
           )}
           <div className="treinos-grade">

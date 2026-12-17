@@ -67,10 +67,10 @@ export function AppExercicio({ id }: { id: number }) {
           </Entra>
         </div>
       </div>
-      <div className="linha entre ex-nav" style={{ marginTop: 16, gap: 10 }}>
+      <nav className="linha entre ex-nav" aria-label="Outros exercícios do treino" style={{ marginTop: 16, gap: 10 }}>
         {dados.anterior ? <Link para={`/app/treino/${dados.anterior.id}`} className="botao" rotulo={`Anterior: ${dados.anterior.nome}`}><Icone nome="voltar" tam={16} /><span>{dados.anterior.nome}</span></Link> : <span />}
         {dados.proximo && <Link para={`/app/treino/${dados.proximo.id}`} className="botao" rotulo={`Próximo: ${dados.proximo.nome}`}><span>{dados.proximo.nome}</span><Icone nome="seta" tam={16} /></Link>}
-      </div>
+      </nav>
     </>
   );
 }
